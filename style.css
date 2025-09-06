@@ -1,0 +1,574 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+:root {
+  --item1-transform: translate(-100%, -5%) scale(1.5);
+  --item1-filter: blur(30px);
+  --item1-zindex: 11;
+  --item1-opacity: 0;
+
+  --item2-transform: translate(0, 0);
+  --item2-filter: blur(0);
+  --item2-zindex: 10;
+  --item2-opacity: 1;
+
+  --item3-transform: translate(50%, 10%) scale(0.8);
+  --item3-filter: blur(10px);
+  --item3-zindex: 9;
+  --item3-opacity: 1;
+
+  --item4-transform: translate(90%, 20%) scale(0.5);
+  --item4-filter: blur(30px);
+  --item4-zindex: 8;
+  --item4-opacity: 1;
+
+  --item5-transform: translate(120%, 30%) scale(0.3);
+  --item5-filter: blur(40px);
+  --item5-zindex: 7;
+  --item5-opacity: 0;
+  
+  --transition-time: 0.6s;
+  --easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+a {
+  text-decoration: none;
+  color: #555;
+  transition: color 0.3s ease;
+}
+
+header {
+  width: 1140px;
+  max-width: 90%;
+  margin: auto;
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 100;
+}
+
+.header.log {
+  font-weight: bold;
+}
+
+.header nav a {
+  margin-left: 30px;
+  transition: transform 0.3s ease;
+}
+
+.header nav a:hover {
+  color: #693eff;
+  transform: translateY(-2px);
+}
+
+/* carousel */
+.carousel {
+  margin-top: -50px;
+  height: 800px;
+  overflow: hidden;
+  position: relative;
+  will-change: transform;
+}
+
+.carousel .list {
+  position: absolute;
+  top: 0;
+  width: 1140px;
+  max-width: 50%;
+  left: 50%;
+  transform: translate(-50%);
+  height: 80%;
+  will-change: transform;
+}
+
+.carousel .list .item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70%;
+  height: 100%;
+  font-size: 15px;
+  transition: all var(--transition-time) var(--easing);
+  will-change: transform, filter, opacity;
+}
+
+.carousel .list .item img {
+  width: 50%;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translatey(-50%);
+  transition: all var(--transition-time) var(--easing);
+}
+
+.carousel .list .item .details {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.carousel .list .item .intro {
+  position: absolute;
+  top: 50%;
+  transform: translatey(-50%);
+  width: 400px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-time) var(--easing);
+}
+
+.carousel .list .item:nth-child(2) .intro {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.carousel .list .item:nth-child(n + 6) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel .list .item:nth-child(2) {
+  transform: var(--item2-transform);
+  filter: var(--item2-filter);
+  z-index: var(--item2-zindex);
+  opacity: var(--item2-opacity);
+}
+
+.carousel .list .item:nth-child(1) {
+  transform: var(--item1-transform);
+  filter: var(--item1-filter);
+  z-index: var(--item1-zindex);
+  opacity: var(--item1-opacity);
+  pointer-events: none;
+}
+
+.carousel .list .item:nth-child(3) {
+  transform: var(--item3-transform);
+  filter: var(--item3-filter);
+  z-index: var(--item3-zindex);
+  opacity: var(--item3-opacity);
+}
+
+.carousel .list .item:nth-child(4) {
+  transform: var(--item4-transform);
+  filter: var(--item4-filter);
+  z-index: var(--item4-zindex);
+  opacity: var(--item4-opacity);
+}
+
+.carousel .list .item:nth-child(5) {
+  transform: var(--item5-transform);
+  filter: var(--item5-filter);
+  z-index: var(--item5-zindex);
+  opacity: var(--item5-opacity);
+  pointer-events: none;
+}
+
+/* arrow */
+.arrows {
+  position: absolute;
+  bottom: 10px;
+  width: 1140px;
+  max-width: 90%;
+  left: 50%;
+  transform: translatex(-50%);
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  z-index: 100;
+}
+
+.arrows #next,
+.arrows #prev {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-family: monospace;
+  font-size: large;
+  font-weight: bold;
+  border: 1px solid #555;
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrows #next:hover,
+.arrows #prev:hover {
+  background: #693eff;
+  color: white;
+  transform: scale(1.1);
+}
+
+.arrows #back {
+  font-family: poppins;
+  font-weight: 500;
+  border: none;
+  border-bottom: 1px solid #555;
+  letter-spacing: 3px;
+  background-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 5px 0;
+}
+
+.arrows #back:hover {
+  color: #693eff;
+  border-bottom-color: #693eff;
+}
+
+.carousel .list .item .intro .title {
+  font-size: 2em;
+  line-height: 0.8em;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.carousel .list .item .intro .topic {
+  font-size: 4em;
+  font-weight: 500;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.5s ease 0.2s;
+}
+
+.carousel .list .item .intro .des {
+  font-size: small;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.5s ease 0.4s;
+}
+
+.carousel .list .item .intro .seemore {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #555;
+  font-family: poppins;
+  font-weight: bold;
+  margin-top: 1.2em;
+  padding: 5px 0;
+  cursor: pointer;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.5s ease 0.6s;
+}
+
+.carousel .list .item .intro .seemore:hover {
+  color: #693eff;
+  border-bottom-color: #693eff;
+}
+
+.carousel .list .item:nth-child(2) .intro .title,
+.carousel .list .item:nth-child(2) .intro .topic,
+.carousel .list .item:nth-child(2) .intro .des,
+.carousel .list .item:nth-child(2) .intro .seemore {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Animation keyframes */
+@keyframes showcontent {
+  from {
+    transform: translateY(50px);
+    filter: blur(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* next click effect */
+.carousel.next .list .item {
+  transition: all var(--transition-time) var(--easing);
+}
+
+.carousel.next .list .item:nth-child(1) {
+  animation: positionitem2 var(--transition-time) var(--easing) 1 forwards;
+}
+
+@keyframes positionitem2 {
+  from {
+    transform: var(--item2-transform);
+    filter: var(--item2-filter);
+    z-index: var(--item2-zindex);
+    opacity: var(--item2-opacity);
+  }
+}
+
+.carousel.next .list .item:nth-child(2) {
+  animation: positionitem3 var(--transition-time) var(--easing) 1 forwards;
+}
+
+@keyframes positionitem3 {
+  from {
+    transform: var(--item3-transform);
+    filter: var(--item3-filter);
+    z-index: var(--item3-zindex);
+    opacity: var(--item3-opacity);
+  }
+}
+
+.carousel.next .list .item:nth-child(3) {
+  animation: positionitem4 var(--transition-time) var(--easing) 1 forwards;
+}
+
+@keyframes positionitem4 {
+  from {
+    transform: var(--item4-transform);
+    filter: var(--item4-filter);
+    z-index: var(--item4-zindex);
+    opacity: var(--item4-opacity);
+  }
+}
+
+.carousel.next .list .item:nth-child(4) {
+  animation: positionitem5 var(--transition-time) var(--easing) 1 forwards;
+}
+
+@keyframes positionitem5 {
+  from {
+    transform: var(--item5-transform);
+    filter: var(--item5-filter);
+    z-index: var(--item5-zindex);
+    opacity: var(--item5-opacity);
+  }
+}
+
+/* effect click prev button */
+.carousel.prev .list .item {
+  transition: all var(--transition-time) var(--easing);
+}
+
+.carousel.prev .list .item:nth-child(2) {
+  animation: positionitem1 var(--transition-time) var(--easing) 1 forwards;
+}
+
+@keyframes positionitem1 {
+  from {
+    transform: var(--item1-transform);
+    filter: var(--item1-filter);
+    z-index: var(--item1-zindex);
+    opacity: var(--item1-opacity);
+  }
+}
+
+.carousel.prev .list .item:nth-child(3) {
+  animation: positionitem2 var(--transition-time) var(--easing) 1 forwards;
+}
+
+.carousel.prev .list .item:nth-child(4) {
+  animation: positionitem3 var(--transition-time) var(--easing) 1 forwards;
+}
+
+.carousel.prev .list .item:nth-child(5) {
+  animation: positionitem4 var(--transition-time) var(--easing) 1 forwards;
+}
+
+/* showdetails effect */
+.carousel.showDetail .list .item:nth-child(3),
+.carousel.showDetail .list .item:nth-child(4) {
+  left: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel.showDetail .list .item:nth-child(2) {
+  width: 100%;
+}
+
+.carousel.showDetail .list .item:nth-child(2) .intro {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel.showDetail .list .item:nth-child(2) img {
+  right: 50%;
+}
+
+.carousel.showDetail .list .item:nth-child(2) .detail {
+  opacity: 1;
+  pointer-events: auto;
+  width: 50%;
+  position: absolute;
+  right: 0;
+  text-align: right;
+  top: 50%;
+  transform: translatey(-50%);
+}
+
+.carousel.showDetail .list .item .detail .title {
+  font-size: 4em;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.carousel.showDetail .list .item .detail .des {
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.5s ease 0.2s;
+}
+
+.carousel.showDetail .list .item .detail .specification {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  border-top: 1px solid rgba(85, 85, 85, 0.3);
+  margin-top: 20px;
+  padding-top: 20px;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.5s ease 0.4s;
+}
+
+.carousel.showDetail .list .item .detail .specification div {
+  width: 90px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.carousel.showDetail .list .item .detail .specification div p:nth-child(1) {
+  font-weight: bold;
+}
+
+.carousel.showDetail .list .item .detail .checkout {
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.5s ease 0.6s;
+}
+
+.carousel.showDetail .list .item .detail .checkout button {
+  font-family: poppins;
+  background-color: transparent;
+  border: 1px solid #555;
+  margin-left: 5px;
+  font-weight: 500;
+  padding: 8px 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel.showDetail .list .item .detail .checkout button:hover {
+  transform: translateY(-2px);
+}
+
+.carousel.showDetail .list .item .detail .checkout button:nth-child(2) {
+  background-color: #693eff;
+  color: #eee;
+}
+
+.carousel.showDetail .list .item .detail .checkout button:nth-child(2):hover {
+  background-color: #5a32e0;
+}
+
+.carousel.showDetail .list .item:nth-child(2) .detail .title,
+.carousel.showDetail .list .item:nth-child(2) .detail .des,
+.carousel.showDetail .list .item:nth-child(2) .detail .specification,
+.carousel.showDetail .list .item:nth-child(2) .detail .checkout {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.carousel.showDetail #next,
+.carousel.showDetail #prev {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel.showDetail #back {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.carousel::before {
+  content: "";
+  width: 500px;
+  height: 300px;
+  background-image: linear-gradient(45deg, #dc422a, blue);
+  position: absolute;
+  z-index: -1;
+  border-radius: 20% 30% 80% 10%;
+  filter: blur(150px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-10%, -50%);
+  transition: all 1s var(--easing);
+}
+
+.carousel.showDetail::before {
+  transform: translate(-100%, -50%) rotate(70deg);
+}
+
+/* Responsive styles */
+@media screen and (max-width: 991px) {
+  .carousel .list .item {
+    width: 90%;
+  }
+  
+  .carousel .list .detail .specification {
+    overflow: auto;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .carousel .list .item {
+    width: 100%;
+    font-size: 10px;
+  }
+  
+  .carousel {
+    height: 600px;
+  }
+  
+  .carousel .list {
+    height: 100%;
+  }
+  
+  .carousel .list .item .intro {
+    width: 50%;
+  }
+  
+  .carousel .list .item img {
+    width: 40%;
+  }
+  
+  .carousel.showDetail .list .item .detail .title {
+    font-size: 2em;
+  }
+  
+  .carousel.showDetail .list .item .detail .des {
+    height: 100px;
+    overflow: auto;
+  }
+  
+  .carousel.showDetail .list .item .detail .checkout {
+    display: flex;
+    width: max-content;
+    float: right;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .carousel.showDetail .list .item .detail .checkout button {
+    margin-left: 0;
+  }
+}
